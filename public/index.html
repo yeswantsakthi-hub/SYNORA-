@@ -147,16 +147,16 @@
     const loginForm = document.getElementById('loginForm');
     const loginSubmitBtn = document.getElementById('loginSubmitBtn');
 
-    // Initialize Supabase client on frontend if configured
+    // Initialize Supabase client on frontend
     let supabaseClient = null;
     try {
-      const SUPABASE_URL = 'https://YOUR_SUPABASE_PROJECT_ID.supabase.co'; // Configured via backend / env
-      const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
-      if (window.supabase && SUPABASE_URL && !SUPABASE_URL.includes('YOUR_SUPABASE_PROJECT_ID')) {
+      const SUPABASE_URL = 'https://9ee94c6c-9cf9-412e-932d-84d92d6c2be0.supabase.co';
+      const SUPABASE_ANON_KEY = 'sb_publishable_i0Yq8H2XFI5MwVVlJBiszw_fX7oY5op';
+      if (window.supabase && SUPABASE_URL) {
         supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
       }
     } catch (e) {
-      console.warn('Supabase JS Client not configured on frontend yet.');
+      console.warn('Supabase JS Client error:', e);
     }
 
     async function loginWithGitHub() {
