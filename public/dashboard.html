@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicFix AI - Authority Command Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-accent">⚡</span> CivicFix <span class="logo-accent">AI</span>
+      </a>
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <span class="nav-tag">Authority View</span>
+        <a href="index.html" class="btn btn-danger-outline btn-sm">Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    
+    <div class="card" style="padding-bottom: 1.5rem;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <h1 class="card-title">Authority <span class="logo-accent">Dashboard</span></h1>
+          <p class="card-subtitle" style="margin-bottom: 0;">Prioritize, assign, and verify civic issue resolutions.</p>
+        </div>
+        <button id="refreshBtn" class="btn btn-secondary btn-sm">🔄 Refresh Data</button>
+      </div>
+
+      <!-- Health Score Card -->
+      <div class="health-card">
+        <div class="score-badge-circle" id="scoreCircle">
+          <div class="score-num" id="healthScoreVal">85</div>
+          <div class="score-lbl">Health Score</div>
+        </div>
+
+        <div>
+          <h3 style="font-size: 1.25rem; font-weight: 800; color: #ffffff;">Civic Infrastructure Health</h3>
+          <p id="healthSubtitle" style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.25rem;">
+            Loading civic health metrics...
+          </p>
+
+          <div class="stat-pills">
+            <div class="stat-pill" style="color: var(--text-main);">
+              Total Issues: <span id="totalIssuesCount" style="font-weight: 800; color: var(--accent-red);">0</span>
+            </div>
+            <div class="stat-pill" style="color: #fca5a5;">
+              High Open: <span id="highCount" style="font-weight: 800; color: var(--accent-red);">0</span>
+            </div>
+            <div class="stat-pill" style="color: #fcd34d;">
+              Medium Open: <span id="medCount" style="font-weight: 800; color: #f59e0b;">0</span>
+            </div>
+            <div class="stat-pill" style="color: var(--text-muted);">
+              Low Open: <span id="lowCount" style="font-weight: 800; color: var(--text-main);">0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Issues Table Section -->
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h2 style="font-size: 1.2rem; font-weight: 800; color: var(--text-main);">Prioritized Action Queue</h2>
+        <span style="font-size: 0.8rem; color: var(--text-muted);">Priority = (10 × Severity) + (3 × Reports)</span>
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>ID & Priority</th>
+              <th>Type</th>
+              <th>Severity</th>
+              <th>Reports</th>
+              <th>Location</th>
+              <th>AI Insight</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="issueTableBody">
+            <tr>
+              <td colspan="8" style="text-align: center; padding: 2.5rem; color: var(--text-muted);">
+                Loading issues queue...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Resolution Proof Modal -->
+  <div id="resolveModal" class="modal-overlay">
+    <div class="modal-card">
+      <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 0.35rem; color: #ffffff;">
+        Mark Issue as Resolved
+      </h3>
+      <p style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+        Upload a photo of the completed repair work. Vision AI will verify resolution.
+      </p>
+
+      <form id="resolveForm">
+        <input type="hidden" id="modalIssueId">
+
+        <div class="form-group">
+          <label>Target Issue ID: <span id="modalIssueIdLabel" style="font-weight: 800; color: var(--accent-red);">-</span></label>
+        </div>
+
+        <div class="form-group">
+          <label for="afterImageInput">Upload AFTER Repair Photo *</label>
+          <div class="file-upload-box" onclick="document.getElementById('afterImageInput').click()">
+            <div class="upload-icon">📸</div>
+            <p id="afterUploadPrompt" style="font-weight: 700; color: var(--text-main);">Click or drop repair photo</p>
+            <img id="afterImagePreview" class="image-preview" alt="After Repair Preview">
+          </div>
+          <input type="file" id="afterImageInput" accept="image/*" required style="display: none;">
+        </div>
+
+        <div style="display: flex; gap: 0.75rem; justify-content: flex-end; margin-top: 1.5rem;">
+          <button type="button" id="closeModalBtn" class="btn btn-outline btn-sm">Cancel</button>
+          <button type="submit" id="modalSubmitBtn" class="btn btn-primary btn-sm">
+            Verify with AI Vision
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    CivicFix AI &copy; 2026 - Hackathon Command Edition
+  </footer>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

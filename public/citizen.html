@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicFix AI - Report a Civic Issue</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-accent">⚡</span> CivicFix <span class="logo-accent">AI</span>
+      </a>
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <span class="nav-tag">Citizen Portal</span>
+        <a href="index.html" class="btn btn-danger-outline btn-sm">Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container" style="max-width: 650px;">
+    
+    <div class="card">
+      <h1 class="card-title">Report a Civic Issue</h1>
+      <p class="card-subtitle">Capture an image, describe the issue, and let AI handle the rest.</p>
+
+      <form id="reportForm">
+        
+        <!-- Image Upload Field -->
+        <div class="form-group">
+          <label for="imageInput">Photo of the Hazard *</label>
+          <div class="file-upload-box" onclick="document.getElementById('imageInput').click()">
+            <div class="upload-icon">📸</div>
+            <p id="uploadPrompt" style="font-weight: 700; color: var(--text-main);">Click or drop photo here to upload</p>
+            <p style="font-size: 0.8rem; color: var(--text-dim); margin-top: 0.25rem;">Supports JPG, PNG, WEBP</p>
+            <img id="imagePreview" class="image-preview" alt="Issue Preview">
+          </div>
+          <input type="file" id="imageInput" accept="image/*" required style="display: none;">
+        </div>
+
+        <!-- Description Field -->
+        <div class="form-group">
+          <label for="description">Issue Description *</label>
+          <textarea id="description" rows="3" placeholder="e.g. Large pothole near the pedestrian crossing causing traffic hazard..." required></textarea>
+        </div>
+
+        <!-- Location Field -->
+        <div class="form-group">
+          <label for="addressText">Location / Address</label>
+          <input type="text" id="addressText" placeholder="e.g. Near Anna Nagar Metro Station, Main Road">
+          <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem; align-items: center;">
+            <button type="button" id="geoBtn" class="btn btn-outline btn-sm">
+              📍 Auto-Detect GPS Location
+            </button>
+            <span id="geoStatus" style="font-size: 0.8rem; color: var(--text-muted);"></span>
+          </div>
+          <input type="hidden" id="lat" value="13.0827">
+          <input type="hidden" id="lng" value="80.2707">
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" id="submitBtn" class="btn btn-primary" style="width: 100%; font-size: 1rem; margin-top: 0.5rem;">
+          🚀 Submit Issue Report
+        </button>
+
+      </form>
+
+      <!-- AI Result Box (Hidden Initially) -->
+      <div id="resultBox" class="alert" style="display: none; margin-top: 1.5rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+          <strong id="resultTitle" style="font-size: 1.05rem;">-</strong>
+          <span id="resultBadge" class="badge">NEW</span>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; font-size: 0.875rem; margin-bottom: 0.5rem; background: rgba(0,0,0,0.3); padding: 0.6rem; border-radius: 6px;">
+          <div><strong>Type:</strong> <span id="resType" style="color: var(--accent-red); font-weight: 700;">-</span></div>
+          <div><strong>Severity:</strong> <span id="resSeverity" style="font-weight: 700;">-</span></div>
+        </div>
+
+        <div style="font-size: 0.85rem; line-height: 1.4;" id="resInsight">-</div>
+        <div id="resMergeDetail" style="margin-top: 0.5rem; font-size: 0.8rem; font-weight: 700; color: #fcd34d; display: none;"></div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer>
+    CivicFix AI &copy; 2026 - Hackathon Command Edition
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

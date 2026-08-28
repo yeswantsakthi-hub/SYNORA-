@@ -1,0 +1,17 @@
+{
+  "name": "civicfix-ai",
+  "version": "1.0.0",
+  "description": "AI-Powered Urban Infrastructure Issue Detection, Prioritization and Resolution Platform",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.112.4",
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.2"
+  }
+}

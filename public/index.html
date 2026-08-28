@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicFix AI - Report. Resolve. Verify.</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-accent">⚡</span> CivicFix <span class="logo-accent">AI</span>
+        <span class="logo-badge">Command v2</span>
+      </a>
+      <span class="nav-tag">Public Portal</span>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="container">
+    
+    <!-- Hero Banner -->
+    <section class="hero-section">
+      <div class="hero-tagline">✦ AI-POWERED CIVIC INFRASTRUCTURE ENGINE ✦</div>
+      <h1 class="hero-title">CivicFix <span class="logo-accent">AI</span></h1>
+      <div class="hero-tagline" style="color: #ffffff; letter-spacing: 3px; font-size: 1.25rem;">Report. Resolve. Verify.</div>
+      <p class="hero-desc">
+        Empowering citizens and municipal authorities with automated computer vision issue classification, 50-meter duplicate report merging, and proof-verified resolution tracking.
+      </p>
+    </section>
+
+    <!-- Role Selection Grid (Default Visible) -->
+    <div id="roleGrid" class="role-grid">
+      
+      <!-- Citizen Card -->
+      <div class="role-card">
+        <div>
+          <div class="role-icon">👤</div>
+          <h3 class="role-title">Citizen Portal</h3>
+          <p class="role-desc">
+            Snap photos of urban hazards, potholes, or sanitation issues. Vision AI auto-classifies severity and routes your report instantly.
+          </p>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="showLoginForm('citizen')" style="width: 100%;">
+          Continue as Citizen →
+        </button>
+      </div>
+
+      <!-- Authority Card -->
+      <div class="role-card">
+        <div>
+          <div class="role-icon">🏛️</div>
+          <h3 class="role-title">Authority Command</h3>
+          <p class="role-desc">
+            Manage municipal priority queues, dispatch response units, and verify resolution proof via AI before/after image analysis.
+          </p>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="showLoginForm('authority')" style="width: 100%;">
+          Continue as Authority →
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Login Form Card (Hidden by Default) -->
+    <div id="loginCard" class="card" style="display: none; max-width: 440px; margin: 0 auto;">
+      <h2 class="card-title" id="loginTitle">Portal Sign In</h2>
+      <p class="card-subtitle" id="loginSubtitle">Enter your authorization credentials</p>
+
+      <div id="errorAlert" class="alert alert-danger" style="display: none;"></div>
+
+      <form id="loginForm">
+        <input type="hidden" id="selectedRole">
+
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="Enter username" required autocomplete="username">
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter password" required autocomplete="current-password">
+        </div>
+
+        <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
+          Authenticate
+        </button>
+      </form>
+
+      <div style="text-align: center; margin-top: 1.5rem;">
+        <a href="#" onclick="showRoleSelection()" style="color: var(--text-muted); font-size: 0.875rem; text-decoration: none; font-weight: 600;">
+          ← Back to Role Selection
+        </a>
+      </div>
+    </div>
+
+    <!-- Features Section -->
+    <section class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📸</div>
+        <h4 class="feature-title">AI Photo Detection</h4>
+        <p class="feature-desc">Upload a photo to automatically categorize hazard type, severity level, and department routing.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🧠</div>
+        <h4 class="feature-title">Smart Duplication & Priority</h4>
+        <p class="feature-desc">Reports within 50m auto-merge into single threads. Priority scores scale dynamically with report counts.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">✅</div>
+        <h4 class="feature-title">Proof-Verified Resolution</h4>
+        <p class="feature-desc">Authorities upload AFTER images. Vision AI verifies physical resolution before closing tickets.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    CivicFix AI &copy; 2026 - Hackathon Command Edition
+  </footer>
+
+  <script>
+    const roleGrid = document.getElementById('roleGrid');
+    const loginCard = document.getElementById('loginCard');
+    const loginTitle = document.getElementById('loginTitle');
+    const loginSubtitle = document.getElementById('loginSubtitle');
+    const selectedRoleInput = document.getElementById('selectedRole');
+    const errorAlert = document.getElementById('errorAlert');
+    const loginForm = document.getElementById('loginForm');
+    const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+
+    function showLoginForm(role) {
+      selectedRoleInput.value = role;
+      errorAlert.style.display = 'none';
+      roleGrid.style.display = 'none';
+      loginCard.style.display = 'block';
+
+      if (role === 'citizen') {
+        loginTitle.innerHTML = 'Citizen Portal <span class="logo-accent">Sign In</span>';
+        loginSubtitle.innerText = 'Use citizen / citizen123';
+        document.getElementById('username').value = 'citizen';
+        document.getElementById('password').value = 'citizen123';
+        loginSubmitBtn.className = 'btn btn-primary';
+      } else {
+        loginTitle.innerHTML = 'Authority Command <span class="logo-accent">Sign In</span>';
+        loginSubtitle.innerText = 'Use authority / admin123';
+        document.getElementById('username').value = 'authority';
+        document.getElementById('password').value = 'admin123';
+        loginSubmitBtn.className = 'btn btn-secondary';
+      }
+    }
+
+    function showRoleSelection() {
+      loginCard.style.display = 'none';
+      roleGrid.style.display = 'grid';
+      loginForm.reset();
+    }
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const role = selectedRoleInput.value;
+      const user = document.getElementById('username').value.trim();
+      const pass = document.getElementById('password').value.trim();
+
+      errorAlert.style.display = 'none';
+
+      if (role === 'citizen') {
+        if (user === 'citizen' && pass === 'citizen123') {
+          window.location.href = 'citizen.html';
+        } else {
+          errorAlert.innerHTML = '⚠️ Invalid credentials. Use <strong>citizen</strong> / <strong>citizen123</strong>';
+          errorAlert.style.display = 'block';
+        }
+      } else if (role === 'authority') {
+        if (user === 'authority' && pass === 'admin123') {
+          window.location.href = 'dashboard.html';
+        } else {
+          errorAlert.innerHTML = '⚠️ Invalid credentials. Use <strong>authority</strong> / <strong>admin123</strong>';
+          errorAlert.style.display = 'block';
+        }
+      }
+    });
+  </script>
+</body>
+</html>
